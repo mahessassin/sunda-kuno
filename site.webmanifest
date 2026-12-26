@@ -1,0 +1,14 @@
+{
+  "name": "Alih Aksara Sunda Kuno",
+  "short_name": "Sunda Kuno",
+  "description": "Alih aksara Latin ke aksara Sunda Kuno (Sunda Kuna, bentuk naskah lontar dan prasasti) dan sebaliknya.",
+  "lang": "id",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f7",
+  "theme_color": "#4a6273",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
