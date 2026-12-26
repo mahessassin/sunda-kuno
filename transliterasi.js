@@ -51,7 +51,7 @@
   const latinRapi = t => t.replace(/\^/g, '');
 
   // Memecah teks menjadi suku kata aksara: [{a: aksara, l: bacaan Latin, k: keterangan}]
-  function analisis(teks, { spasi = true } = {}) {
+  function analisisInti(teks, { spasi = true } = {}) {
     let t = siapkan(teks).match(TOKEN) || [];
     if (!spasi) t = t.filter(x => !(x === ' ' || x === '\t' || x === '\u00A0' || x === '-'));
     // ṛ dan ḷ (Sanskerta) = reu dan leu
@@ -120,6 +120,23 @@
     return seg.map(s => ({ a: s.a, l: s.l, k: s.k.filter(Boolean).join(' + ') }));
   }
 
+  // Tulis sesuai ucapan (pilihan, bawaannya mati): dua vokal yang bertemu disambung bunyi peluncur seperti
+  // ucapannya: i/é + vokal disisipi y (setiap → setiyap, siapa → siyapa), u/o + vokal disisipi w
+  // (keluarga → keluwarga, doa → dowa). Pilihan diatur dengan aturUcapan(true) atau opsi { ucapan: true }.
+  let ucapanAktif = false;
+  const aturUcapan = v => (ucapanAktif = !!v);
+  function sesuaiUcapan(teks) {
+    return String(teks).normalize('NFC')
+      .replace(/([iīIĪ])(?=[aeouéèêĕāōAEOUÉÈÊĔĀŌ])/gu, '$1y')
+      .replace(/([éèÉÈ])(?=[aouāōAOU])/gu, '$1y')
+      .replace(/([uūUŪ])(?=[aeioéèêĕāīōAEIOÉÈÊĔ])/gu, '$1w')
+      .replace(/([oōOŌ])(?=[aeéèAEÉÈ])/gu, '$1w');
+  }
+  function analisis(teks, opsi = {}) {
+    const ucapan = opsi && typeof opsi.ucapan === 'boolean' ? opsi.ucapan : ucapanAktif;
+    return analisisInti(ucapan ? sesuaiUcapan(teks) : teks, opsi);
+  }
+
   function alihAksara(teks, opsi) {
     return analisis(teks, opsi).map(s => s.a).join('');
   }
@@ -166,6 +183,6 @@
     hakCipta: '© 2026 Mahesa Muhammad Elba'
   });
 
-  root.AksaraSundaKuno = { alihAksara, analisis, balik, siapkan, latinRapi, KONS, SWARA, VOKAL, AKHIR, SISIP, SANSKERTA, PAMAEH, VIRAMA, REU, LEU, ANGKA, TITIK, TITIK2, BINDU, NAMA_VOKAL, NAMA_AKHIR, NAMA_SISIP, TENTANG };
+  root.AksaraSundaKuno = { aturUcapan, sesuaiUcapan, get ucapan() { return ucapanAktif; }, alihAksara, analisis, balik, siapkan, latinRapi, KONS, SWARA, VOKAL, AKHIR, SISIP, SANSKERTA, PAMAEH, VIRAMA, REU, LEU, ANGKA, TITIK, TITIK2, BINDU, NAMA_VOKAL, NAMA_AKHIR, NAMA_SISIP, TENTANG };
   if (typeof module !== 'undefined') module.exports = root.AksaraSundaKuno;
 })(typeof window !== 'undefined' ? window : globalThis);
