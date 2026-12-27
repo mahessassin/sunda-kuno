@@ -29,7 +29,7 @@ f = fontforge.font()
 f.encoding = 'UnicodeFull'
 f.fontname, f.familyname, f.fullname = 'Pakuan-Regular', 'Pakuan', 'Pakuan Regular'
 f.copyright = 'Copyright 2026 Mahesa Muhammad Elba. Licensed under the SIL Open Font License 1.1.'
-f.version = '0.1'
+f.version = '0.2'
 f.em = 1000
 f.ascent, f.descent = 850, 250
 f.os2_winascent, f.os2_windescent = 1000, 420
@@ -91,22 +91,31 @@ DA = [DA_]
 JA = [DA_, [(52, 200), C(92, 236, 140, 210, 134, 150)]]
 NA = [[(6, H + 40), (128, H + 40)], [(116, 236), (118, 40), C(118, -6, 148, -4, 158, 20)],
       [(116, 150), C(66, 214, -6, 176, 0, 100), C(6, 22, 76, 6, 116, 62)]]
-NYA = [N + [(196, H), (150, 0)]]
+# N berongga (garis rangkap) seperti tabel L2/26-195 hlm. 8: dasar ba, nya, dan vokal i. Digores lebih tipis
+# (TEBAL_RONGGA) dan konturnya tertutup, jadi rongga di dalam batang N tetap terbuka.
+TEBAL_RONGGA = 30
+NB = [(0, 0), (0, H), (70, H), (138, 110), (138, H), (186, H), (186, 0), (118, 0), (48, 190), (48, 0)]
+# nya: N berongga disambung palang atas ke satu batang tebal (dua goresan rapat yang menyatu)
+NYA = [NB, [(186, H), (262, H)], [(226, H), (226, 0)], [(248, H), (248, 0)]]
 TA = [[(0, 186), (66, 186), (0, 0), (74, 0)], [(104, H), (104, 0)], [(104, 172), C(126, 224, 190, 222, 186, 160), (176, 40)]]
 PA = [[(0, H), (82, H), (0, 0), (104, 0), (128, H)]]
-BA = [N]
+BA = [NB]
 MA = [tujuh(0, lebar=150, miring=48), [(0, 160), (62, 160)], [(0, 6), (66, 6)]]
 YA = [[(0, 200), (60, 200), (0, 0), (66, 0)], [(92, 0), (92, H), (172, 0), (172, H)]]
 RA = [[(0, H), (126, H)], [(4, 218), (110, 218), (62, 0)], [(12, 176), (44, 100)]]
 LA = [[(10, -44), C(-26, 70, -10, 240, 58, H), (96, H), (96, 0), (196, 0), (196, H)]]
 WA = [[(130, H), (0, H), (0, 0), (104, 0), (104, 168), (36, 168)]]
-SA_ = [(12, H), (88, H), (52, 0), (0, 190)]
-SA = [SA_, geser([SA_], 104)[0]]
+# sa: dua bentuk berdampingan. Masing-masing segitiga berongga di atas (garis atas, lalu turun ke sudut kiri di
+# tengah) dengan kaki yang turun miring ke kanan bawah, seperti "7" yang ditekuk ke kiri.
+SA_SEGI = [(0, H), (92, H), (16, 128)]
+SA_KAKI = [(16, 128), (70, 0)]
+SA = [SA_SEGI, geser([SA_SEGI], 118)[0], SA_KAKI, geser([SA_KAKI], 118)[0]]
 HA = [[(0, H), (72, H), (0, 0), (92, 0), (92, H)], tujuh(116, lebar=80)]
 
 # Huruf vokal
 A_ = [[(8, H), (92, H), (0, 118), (78, 118), (44, -96), (12, 26)], [(116, H), (184, H), (146, 196)]]
-I_ = [N, [(-6, -54), (70, -54)], [(-6, -104), (70, -104)]]
+# i: N berongga dengan dua garis pendek di bawah (=). Jaraknya dibuat cukup lebar agar tidak menyatu setelah dimiringkan.
+I_ = [NB, [(20, -62), (104, -62)], [(20, -128), (104, -128)]]
 U_ = [[(4, H + 46), (78, H + 46)], [(6, H), (80, H), (0, 0), (62, 0), (100, 128), (156, 0)]]
 E_ = [[(62, 214), C(56, 296, 160, 316, 158, 244), C(156, 190, 92, 186, 66, 214), (0, 76), (78, 76), (42, -86), (12, 20)]]
 O_ATAS = [(0, 104), (0, H + 30), (52, H + 30), (116, 140), (116, H + 30), (196, H + 30)]
@@ -123,6 +132,20 @@ NNA = [[(0, 0), (0, H)], [(54, H), (54, 0), (126, 0), (126, H), (200, H), (164, 
 PHA = [tujuh(0, lebar=80), tujuh(102, lebar=80), [(150, H), C(150, 236, 212, 228, 216, 268)]]
 SHA = [[(0, 0), (0, H), (150, H), (118, 0)], [(36, 254), C(84, 254, 96, 196, 62, 170)]]
 SSA = [[(0, H), (0, 0), (112, 0), (142, H)], [(36, 254), C(84, 254, 96, 196, 62, 170)]]
+
+# angka 0: lingkaran besar setinggi badan huruf dan tetap bulat (tidak ikut dimiringkan atau dilebarkan),
+# jadi titik-titiknya dibalik dulu dari kemiringan dan SX
+def _tegak(x, y): return ((x - y * MIRING) / SX, y)
+def _lingkar(cx, cy, r):
+    k = r * 0.5523
+    titik = [(cx + r, cy), (cx + r, cy + k), (cx + k, cy + r), (cx, cy + r), (cx - k, cy + r), (cx - r, cy + k), (cx - r, cy),
+             (cx - r, cy - k), (cx - k, cy - r), (cx, cy - r), (cx + k, cy - r), (cx + r, cy - k), (cx + r, cy)]
+    t = [_tegak(*p) for p in titik]
+    return [t[0]] + [C(*t[i], *t[i + 1], *t[i + 2]) for i in (1, 4, 7, 10)]
+NOL = [_lingkar(150, 140, 132)]
+# glif yang memakai N berongga: kontur pertama tertutup, goresan tipis
+RONGGA = {'ba': (TEBAL_RONGGA, (0,)), 'nya': (TEBAL_RONGGA, (0,)), 'i': (TEBAL_RONGGA, (0,)),
+          'sa': (34, (0, 1)), 'sya': (34, (0, 1)), 'xa': (34, (0, 1))}
 
 KONS = {
     # nama: (kode, variasi, jalur)
@@ -150,7 +173,7 @@ KONS = {
     'a': (0x1B83, None, A_), 'i': (0x1B84, None, I_), 'u': (0x1B85, None, U_), 'ae': (0x1B86, None, E_),
     'o': (0x1B87, None, O_),
     # angka
-    'nol': (0x1BB0, None, [[(80, 150), C(80, 240, 0, 240, 0, 150), C(0, 60, 80, 60, 80, 150)]]),
+    'nol': (0x1BB0, None, NOL),
     'satu': (0x1BB1, None, GA), 'dua': (0x1BB2, None, ANGKA2), 'tiga': (0x1BB3, None, O_),
     'empat': (0x1BB4, None, EMPAT), 'lima': (0x1BB5, None, EMPAT + [[(16, H + 40), C(30, H + 120, 90, H + 120, 108, H + 60)]]),
     'enam': (0x1BB6, None, U_), 'tujuh': (0x1BB7, None, LA), 'delapan': (0x1BB8, None, CA), 'sembilan': (0x1BB9, None, DA),
@@ -186,7 +209,8 @@ def huruf(nama, kode, vs, jalur):
     g = f.createChar(kode if vs is None else -1, 'sk-' + nama)
     if vs is not None:
         g.altuni = ((kode, vs, 0),)
-    gambar(g, jalur)
+    if nama in RONGGA: gambar(g, jalur, tebal=RONGGA[nama][0], tutup=RONGGA[nama][1])
+    else: gambar(g, jalur)
     rapikan(g)
     g.glyphclass = 'baseglyph'
     return g
