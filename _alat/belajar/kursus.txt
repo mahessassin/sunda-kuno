@@ -1,0 +1,22 @@
+slug: sunda-kuno
+nama: Sunda Kuno
+sebut: aksara Sunda Kuno
+lang: osn-Sund
+menu_anchor: naskah
+menu_nama: Naskah
+kredit: Aksara Sunda Kuno ditampilkan dengan font <a href="NAIK/fonts/Pakuan-Regular.ttf">Pakuan</a> buatan sendiri (SIL Open Font License 1.1), dengan kode Unicode Sunda.
+kicker: sunda kuna
+kicker_pelajaran: ka ga nga
+h1: Belajar aksara <i>Sunda Kuno</i>
+lead: Aksara prasasti Kawali dan naskah lontar Kerajaan Sunda. Dari mengenal <i>ka ga nga</i> sampai membaca <i>hana nguni hana mangké</i>.
+judul: Belajar Aksara Sunda Kuno dari Dasar: Huruf, Rarangkén, dan Membaca Naskah
+deskripsi: Belajar membaca dan menulis aksara Sunda Kuno dari dasar: aksara ngalagena dan swara, rarangkén vokal, tanda akhir dan huruf mati berkait bawah, tanda sisipan, huruf tra, ro, reu, leu, sampai membaca kutipan prasasti dan naskah. {N} pelajaran gratis dengan contoh dan latihan interaktif.
+og_desk: Pelajaran gratis aksara Sunda Kuno, aksara prasasti dan naskah Kerajaan Sunda, dengan contoh dan latihan interaktif.
+kursus_desk: Pelajaran gratis membaca dan menulis aksara Sunda Kuno: aksara ngalagena dan swara, rarangkén vokal, panyecek, panglayar, pangwisad, huruf k, m, dan n akhir, pamaéh, tanda sisipan, huruf tra, ro, reu, leu, jnya, sampai membaca kutipan Prasasti Kawali, Batutulis, dan Amanat Galunggung, dengan latihan interaktif.
+=== isi
+    <p><b>Aksara Sunda Kuno</b> dipakai di tatar Sunda kira-kira dari abad ke-14 sampai ke-18 untuk menulis bahasa Sunda Kuno. Aksara ini turun dari aksara <a href="../../kawi/">Kawi</a> dan dipahat di prasasti seperti Kawali dan Batutulis, atau digores di naskah daun lontar seperti <i>Sanghyang Siksa Kandang Karesian</i>. Aksara <a href="../../sunda/">Sunda baku</a> yang diajarkan sekarang adalah hasil penyusunan ulang aksara ini pada akhir abad ke-20.</p>
+    <p>Aksara Sunda Kuno bersifat <b>silabis</b>: setiap huruf <i>ngalagena</i> sudah berbunyi <i>a</i>. Bunyi lain dibentuk dengan <b>rarangkén</b>. Berbeda dengan aksara Jawa, Sunda Kuno <b>tidak memakai pasangan</b>: konsonan mati diberi <b>pamaéh</b> atau memakai huruf mati khusus.</p>
+    <div class="catatan">
+      <p><b>Tentang ejaan.</b> Seperti di alat, <i>e</i> berarti e pepet, <i>é</i> berarti e taling, dan <i>eu</i> adalah vokal khas Sunda. Kutipan naskah ditulis dengan ejaan Latin sekarang.</p>
+      <p><b>Tentang bentuk.</b> Bentuk huruf berbeda antarnaskah dan antarzaman. Font Pakuan mengikuti tabel perbandingan dalam dokumen Unicode L2/26-195, jadi ini salah satu versi. Di tempat lain, teks yang disalin tampil dengan bentuk aksara Sunda baku.</p>
+    </div>

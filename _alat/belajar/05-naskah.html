@@ -1,0 +1,47 @@
+slug: naskah
+nama: Membaca naskah
+label: hana nguni
+nama_panjang: Membaca naskah: Prasasti Kawali, Batutulis, Amanat Galunggung, dan Siksa Kandang Karesian
+judul: Membaca Aksara Sunda Kuno: Prasasti Kawali, Batutulis, dan Amanat Galunggung
+deskripsi: Pelajaran 5 belajar aksara Sunda Kuno: membaca Pakuan Pajajaran, Sri Baduga Maharaja, petikan Prasasti Kawali, Prasasti Batutulis, Amanat Galunggung, dan Siksa Kandang Karesian, dengan latihan interaktif. Gratis.
+ajarkan: Membaca kutipan prasasti dan naskah dalam aksara Sunda Kuno
+ringkas: Semua pelajaran dipakai untuk membaca nama dan kalimat dari prasasti dan naskah Kerajaan Sunda.
+h1: Membaca naskah
+lead: Sekarang kamu sudah mengenal semua bagian aksara Sunda Kuno. Saatnya membaca kalimat dari prasasti dan naskah lontar Kerajaan Sunda.
+=== isi
+  <section>
+    <h2>Nama dan kalimat terkenal</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><i>Pakuan Pajajaran</i></td><td class="aks" data-aks="Pakuan Pajajaran"></td><td>Ibu kota Kerajaan Sunda di sekitar Bogor sekarang.</td></tr>
+        <tr><td><i>Sri Baduga Maharaja</i></td><td class="aks" data-aks="Sri Baduga Maharaja"></td><td>Raja Sunda yang dikenang dalam Prasasti Batutulis.</td></tr>
+        <tr><td><i>hana nguni hana mangké</i></td><td class="aks" data-aks="hana nguni hana mangké"></td><td>Ada dahulu ada sekarang (Amanat Galunggung).</td></tr>
+        <tr><td><i>heubeul jaya dina buana</i></td><td class="aks" data-aks="heubeul jaya dina buana"></td><td>Lama jaya di dunia (Prasasti Kawali).</td></tr>
+        <tr><td><i>nyatu tamba ponyo</i></td><td class="aks" data-aks="nyatu tamba ponyo"></td><td>Makan sekadar pengusir lapar (Siksa Kandang Karesian).</td></tr>
+      </tbody>
+    </table>
+    <p>Perhatikan <i>Pajajaran</i>: suku terakhir <i>ran</i> memakai huruf <i>n</i> akhir. Pada <i>Sri</i>, <i>r</i> ditulis dengan panyakra. Pada <i>tamba</i>, <i>m</i> sebelum <i>b</i> memakai huruf <i>m</i> akhir.</p>
+    <div class="catatan"><p>Kutipan lengkap dengan sumbernya ada di bagian <a href="../../#naskah">Naskah</a>.</p></div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca"><div class="latihan-kepala"><h3>1 · Baca tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="arti"><div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="tulis"><div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selesai!</b> Kamu sudah mengenal semua bagian aksara Sunda Kuno. Sekarang tulis namamu sendiri, lalu jadikan gambar.</p>
+      <a class="tombol" href="../../#alat">Buka alat alih aksara →</a>
+    </div>
+  </section>
+=== skrip
+  const FRASA = [['Pakuan Pajajaran', 'ibu kota Kerajaan Sunda'], ['Sri Baduga Maharaja', 'raja Sunda di Batutulis'], ['hana nguni hana mangké', 'ada dahulu ada sekarang'],
+    ['heubeul jaya dina buana', 'lama jaya di dunia'], ['nyatu tamba ponyo', 'makan sekadar pengusir lapar'], ['jaga rang héés tamba tunduh', 'tidur sekadar pengusir kantuk']];
+  const ubah = kit.ubahPola(/eu|[aiuéoe]/, ['a', 'i', 'u', 'é', 'o', 'e', 'eu']);
+  kit.kata(document.getElementById('baca'), FRASA, { ubah });
+  kit.arti(document.getElementById('arti'), FRASA, { jumlah: 5 });
+  kit.kata(document.getElementById('tulis'), FRASA, { mode: 'tulis', ubah });

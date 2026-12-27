@@ -1,0 +1,65 @@
+slug: ngalagena
+nama: Ngalagena dan swara
+label: ka ga nga
+nama_panjang: Aksara ngalagena dan swara: 18 huruf dasar dan 7 huruf vokal Sunda Kuno
+judul: Aksara Ngalagena dan Swara Sunda Kuno: 18 Huruf Dasar dan 7 Huruf Vokal
+deskripsi: Pelajaran 1 belajar aksara Sunda Kuno: 18 aksara ngalagena dari ka ga nga sampai ha, 7 aksara swara a, i, u, é, o, e, eu, contoh kata, dan latihan interaktif. Gratis.
+ajarkan: Aksara ngalagena dan swara Sunda Kuno
+ringkas: Delapan belas huruf dasar dari <i>ka ga nga</i> sampai <i>ha</i>, dan tujuh huruf vokal. Di sini kamu langsung membaca kata.
+h1: Ngalagena dan swara
+lead: Setiap huruf <b>ngalagena</b> sudah berbunyi lengkap dengan vokal <i>a</i>: <span class="aks" data-aks="ma"></span> dibaca <i>ma</i>. Bentuknya miring dan bersudut, seperti goresan pisau pangot di daun lontar.
+=== isi
+  <section>
+    <h2>Delapan belas aksara ngalagena</h2>
+    <div class="ngalagena">
+      <div class="ng"><span class="aks" data-aks="ka"></span><b>ka</b></div><div class="ng"><span class="aks" data-aks="ga"></span><b>ga</b></div><div class="ng"><span class="aks" data-aks="nga"></span><b>nga</b></div>
+      <div class="ng"><span class="aks" data-aks="ca"></span><b>ca</b></div><div class="ng"><span class="aks" data-aks="ja"></span><b>ja</b></div><div class="ng"><span class="aks" data-aks="nya"></span><b>nya</b></div>
+      <div class="ng"><span class="aks" data-aks="ta"></span><b>ta</b></div><div class="ng"><span class="aks" data-aks="da"></span><b>da</b></div><div class="ng"><span class="aks" data-aks="na"></span><b>na</b></div>
+      <div class="ng"><span class="aks" data-aks="pa"></span><b>pa</b></div><div class="ng"><span class="aks" data-aks="ba"></span><b>ba</b></div><div class="ng"><span class="aks" data-aks="ma"></span><b>ma</b></div>
+      <div class="ng"><span class="aks" data-aks="ya"></span><b>ya</b></div><div class="ng"><span class="aks" data-aks="ra"></span><b>ra</b></div><div class="ng"><span class="aks" data-aks="la"></span><b>la</b></div>
+      <div class="ng"><span class="aks" data-aks="wa"></span><b>wa</b></div><div class="ng"><span class="aks" data-aks="sa"></span><b>sa</b></div><div class="ng"><span class="aks" data-aks="ha"></span><b>ha</b></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tujuh aksara swara</h2>
+    <p>Huruf vokal (<i>swara</i>) dipakai untuk suku kata yang tidak diawali konsonan, misalnya di awal kata.</p>
+    <div class="ngalagena">
+      <div class="ng"><span class="aks" data-aks="a"></span><b>a</b></div><div class="ng"><span class="aks" data-aks="i"></span><b>i</b></div><div class="ng"><span class="aks" data-aks="u"></span><b>u</b></div>
+      <div class="ng"><span class="aks" data-aks="é"></span><b>é</b></div><div class="ng"><span class="aks" data-aks="o"></span><b>o</b></div><div class="ng"><span class="aks" data-aks="e"></span><b>e</b><small>pepet</small></div>
+      <div class="ng"><span class="aks" data-aks="eu"></span><b>eu</b></div>
+    </div>
+    <div class="catatan"><p><b>Berbeda dari Sunda baku.</b> Beberapa huruf swara Sunda Kuno bentuknya jauh berbeda dari aksara Sunda baku. Bandingkan dengan tabel di <a href="../../../sunda/#huruf">alih aksara Sunda</a>.</p></div>
+  </section>
+
+  <section>
+    <h2>Membaca kata pertama</h2>
+    <div class="kata-baris">
+      <span class="kata" data-w="mata"><i>mata</i></span>
+      <span class="kata" data-w="nama"><i>nama</i></span>
+      <span class="kata" data-w="raja"><i>raja</i></span>
+      <span class="kata" data-w="jaga"><i>jaga</i></span>
+      <span class="kata" data-w="hana"><i>hana</i><small>ada</small></span>
+      <span class="kata" data-w="aya"><i>aya</i><small>ada</small></span>
+    </div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="kenal"><div class="latihan-kepala"><h3>1 · Huruf apa ini?</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="cari"><div class="latihan-kepala"><h3>2 · Temukan hurufnya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="baca"><div class="latihan-kepala"><h3>3 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis kata yang semua vokalnya <i>a</i>, misalnya <i>hana raja</i>, lalu lihat uraiannya di alat.</p>
+      <a class="tombol" href="../../?teks=hana%20raja#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const NG = ['ka', 'ga', 'nga', 'ca', 'ja', 'nya', 'ta', 'da', 'na', 'pa', 'ba', 'ma', 'ya', 'ra', 'la', 'wa', 'sa', 'ha'];
+  kit.huruf(document.getElementById('kenal'), [...NG, 'a', 'i', 'u', 'é', 'o', 'eu'], { mode: 'kenal' });
+  kit.huruf(document.getElementById('cari'), NG, { mode: 'cari' });
+  kit.kata(document.getElementById('baca'), ['mata', 'nama', 'raja', 'jaga', ['hana', 'ada'], ['aya', 'ada'], 'kaca', 'lada', 'sama', 'bawa', 'gaya', 'harga'].filter(w => !/r[gk]/.test(w)),
+    { ubah: kit.ubahPola(/(?:ng|ny|[kgcjtdnpbmyrlwsh])(?=a)/, ['k', 'g', 'ng', 'c', 'j', 'ny', 't', 'd', 'n', 'p', 'b', 'm', 'y', 'r', 'l', 'w', 's', 'h'], w => w) });

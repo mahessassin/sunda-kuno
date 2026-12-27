@@ -1,0 +1,61 @@
+slug: sisipan
+nama: Sisipan dan huruf khas
+label: tra
+nama_panjang: Tanda sisipan -ya-, -ra-, -la-, -ma-, -wa- dan huruf khas tra, ro, reu, leu, jnya
+judul: Tanda Sisipan Aksara Sunda Kuno dan Huruf Khas Tra, Ro, Reu, Leu, Jnya
+deskripsi: Pelajaran 4 belajar aksara Sunda Kuno: tanda sisipan pamingkal -ya-, panyakra -ra-, panyiku -la-, sisipan -ma- dan -wa-, huruf khas tra, ro, reu, leu, dan jnya, contoh dari naskah, dan latihan interaktif. Gratis.
+ajarkan: Tanda sisipan dan huruf khas aksara Sunda Kuno
+ringkas: Gugus seperti <i>pr</i>, <i>tw</i>, dan <i>kl</i> memakai tanda sisipan. Juga huruf khas <i>tra, ro, reu, leu,</i> dan <i>jnya</i>.
+h1: Sisipan dan huruf khas
+lead: Gugus konsonan yang huruf keduanya <i>y, r, l, m,</i> atau <i>w</i> ditulis dengan <b>tanda sisipan</b> pada huruf pertama. Selain itu, Sunda Kuno punya beberapa <b>huruf khas</b> yang tidak dipakai lagi dalam aksara Sunda baku.
+=== isi
+  <section>
+    <h2>Lima tanda sisipan</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Tanda</th></tr></thead>
+      <tbody>
+        <tr><td><i>kya</i></td><td class="aks" data-aks="kya"></td><td><b>pamingkal</b> · -ya-</td></tr>
+        <tr><td><i>kra</i></td><td class="aks" data-aks="kra"></td><td><b>panyakra</b> · -ra-</td></tr>
+        <tr><td><i>kla</i></td><td class="aks" data-aks="kla"></td><td><b>panyiku</b> · -la-</td></tr>
+        <tr><td><i>kma</i></td><td class="aks" data-aks="kma"></td><td>sisipan -ma-</td></tr>
+        <tr><td><i>kwa</i></td><td class="aks" data-aks="kwa"></td><td>sisipan -wa-</td></tr>
+      </tbody>
+    </table>
+    <div class="kata-baris">
+      <span class="kata" data-w="prebu" data-sorot="&#x1BA2;"><i>p<mark>r</mark>ebu</i><small>prabu</small></span>
+      <span class="kata" data-w="twak" data-sorot="&#x1BAD;"><i>t<mark>w</mark>ak</i><small>tuak</small></span>
+      <span class="kata" data-w="Sri" data-sorot="&#x1BA2;"><i>S<mark>r</mark>i</i></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Huruf khas Sunda Kuno</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><i>puputra</i></td><td class="aks" data-aks="puputra"></td><td><b>tra</b>: ta + panyakra tampil sebagai satu huruf</td></tr>
+        <tr><td><i>roma</i></td><td class="aks" data-aks="roma"></td><td><b>ro</b>: ra + panolong tampil sebagai satu huruf</td></tr>
+        <tr><td><i>reuma</i></td><td class="aks" data-aks="reuma"></td><td><b>reu</b>: huruf sendiri untuk suku kata reu</td></tr>
+        <tr><td><i>leumpang</i></td><td class="aks" data-aks="leumpang"></td><td><b>leu</b>: huruf sendiri untuk suku kata leu</td></tr>
+        <tr><td><i>ajnya</i></td><td class="aks" data-aks="ajnya"></td><td><b>jnya</b>: ja berkait bawah</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca"><div class="latihan-kepala"><h3>1 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="tulis"><div class="latihan-kepala"><h3>2 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis <i>prebu ratu</i> di alat dan lihat panyakra-nya.</p>
+      <a class="tombol" href="../../?teks=prebu%20ratu#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const KATA = [['prebu', 'prabu'], ['twak', 'tuak'], 'Sri', ['puputra', 'berputra'], ['roma'], ['leumpang', 'berjalan'], ['ajnya', 'perintah'], ['kreta', 'sejahtera'], ['reuma', 'bekas ladang']];
+  const ubah = kit.ubahPola(/(?<=[kgcjtdnpbmsh])[yrlmw]/, ['y', 'r', 'l', 'w', ''], kit.ubahVokal(['a', 'i', 'u', 'é', 'o', 'e']));
+  kit.kata(document.getElementById('baca'), KATA, { ubah });
+  kit.kata(document.getElementById('tulis'), KATA, { mode: 'tulis', ubah });

@@ -470,6 +470,10 @@ def _seragam_pembuat(s):
     return _re.sub(r'yang juga membuat .*?\.(?=[\s"<])', lambda m: ('yang juga membuat alat alih aksara dan font untuk aksara Nusantara lain di <a href="/">aksara.terus.in</a>.' if '<' in m.group(0) else 'yang juga membuat alat alih aksara dan font untuk aksara Nusantara lain di aksara.terus.in.'), s)
 
 s = s.replace('/sunda-kuno/og.png"', '/sunda-kuno/og.png?v=2"')   # og.png dibuat ulang dengan Pakuan 0.2
+# Tautan ke halaman Belajar
+rep('<li class="teks"><a href="dokumen/">Dokumen</a></li>', '<li class="teks"><a href="dokumen/">Dokumen</a></li><li class="teks"><a href="belajar/">Belajar</a></li>')
+rep('<a href="#tanya">Tanya jawab</a><a class="ganti-basa"', '<a href="#tanya">Tanya jawab</a><a href="belajar/">Belajar</a><a class="ganti-basa"')
+rep('Klik huruf untuk menambahkannya ke kotak Latin.</p>', 'Klik huruf untuk menambahkannya ke kotak Latin.</p>' + '\n    <p class="cat">Ingin belajar dari dasar? Ikuti <a href="belajar/">5 pelajaran aksara Sunda Kuno</a>, lengkap dengan latihan.</p>')
 s = _seragam_pembuat(s)
 open(TUJUAN, 'w').write(s)
 import versi
