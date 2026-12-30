@@ -215,7 +215,9 @@ HURUF_JS = r'''  const tile = (aks, lat, nama, sisipan = lat) =>
     + ['y', 'r', 'l', 'm', 'w'].map(c => tile(KONS.k + SISIP[c], 'k' + c + 'a', NAMA_SISIP[c].replace(/ \(.*\)/, ''))).join('');
   $('g-akhir').innerHTML = tile(KONS.k + AKHIR.ng, 'kang', 'panyecek') + tile(KONS.k + AKHIR.r, 'kar', 'panglayar') + tile(KONS.k + AKHIR.h, 'kah', 'pangwisad')
     + tile(KONS.p + PAMAEH, 'p', 'pamaéh') + tile(TITIK, ',', 'titik') + tile(TITIK2, '.', 'titik dua')
-    + [['surya', 'bindu surya'], ['panglong', 'bindu panglong'], ['purnama', 'bindu purnama'], ['cakra', 'bindu cakra']].map(([k, n]) => tile(BINDU[k], '§', n, '')).join('');
+    // Bindu dan avagraha tidak punya ejaan Latin: kartunya menyisipkan tandanya apa adanya
+    + [['surya', 'bindu surya'], ['panglong', 'bindu panglong'], ['purnama', 'bindu purnama'], ['cakra', 'bindu cakra']].map(([k, n]) => tile(BINDU[k], '§', n, BINDU[k])).join('')
+    + [['\u1CC4', 'bindu leu satanga'], ['\u1CC5', 'bindu ka satanga'], ['\u1CC6', 'bindu da satanga'], ['\u1CC7', 'bindu ba satanga'], ['\u1BBA', 'avagraha']].map(([a, n]) => tile(a, a === '\u1BBA' ? "'" : '§', n, a)).join('');
   $('g-angka').innerHTML = [...ANGKA].map((a, i) => tile(a, String(i), ({ 1: 'seperti ga', 3: 'seperti o', 6: 'seperti u', 7: 'seperti la', 8: 'seperti ca', 9: 'seperti da' })[i] || '', String(i))).join('');
   document.querySelector('.ref').addEventListener('click', e => {
     const b = e.target.closest('.tile'); if (!b || !b.dataset.s) return;
