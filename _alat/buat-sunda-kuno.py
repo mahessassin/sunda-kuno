@@ -462,8 +462,6 @@ rep('/* Paribasan */', '/* Kepala bagian naskah */')
 sisa = re.findall('[ꦀ-꧎꧐-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
 import motif
-rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
-    'h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}\nh3 .aks{flex-shrink:0}\n@media (max-width:640px){h3:has(small){flex-wrap:wrap;row-gap:4px}h3 small{flex-basis:100%;margin-left:0}}')
 s = motif.pasang(s, 'sundakuno', '#1f2625')
 rep('.lead{', '.lead a{color:var(--aksen)}\n.lead{')
 # Kalimat pembuat diseragamkan: tidak mendaftar aksara satu per satu agar tidak usang setiap ada aksara baru
